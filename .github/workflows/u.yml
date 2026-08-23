@@ -9,17 +9,14 @@ jobs:
   u:
     runs-on: ubuntu-latest
     steps:
-      # 1. Set up Python environment
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.10'
           
-      # 2. Install the Cloudflare bypass library
       - name: Install dependencies
-        run: pip install curl_cffi
+        run: pip install cloudscraper requests
         
-      # 3. Run your secure script
       - name: Run script
         shell: python
         run: |
