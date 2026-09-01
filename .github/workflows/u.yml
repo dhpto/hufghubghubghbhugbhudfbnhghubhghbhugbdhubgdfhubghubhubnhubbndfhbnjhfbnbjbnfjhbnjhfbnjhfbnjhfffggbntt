@@ -20,7 +20,8 @@ jobs:
           python-version: '3.10'
           
       - name: Install dependencies
-        run: pip install cloudscraper requests pycryptodome
+        # FIX: Added curl_cffi for Cloudflare bypass
+        run: pip install cloudscraper requests pycryptodome curl_cffi
         
       - name: Run script
         shell: python
