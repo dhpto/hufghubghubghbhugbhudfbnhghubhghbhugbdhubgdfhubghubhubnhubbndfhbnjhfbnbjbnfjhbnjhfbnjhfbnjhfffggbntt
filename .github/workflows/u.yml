@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 env:
-  ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   NODE_OPTIONS: '--no-deprecation'
   NODE_NO_WARNINGS: '1'
 
@@ -20,7 +20,6 @@ jobs:
           python-version: '3.10'
           
       - name: Install dependencies
-        # FIX: Added curl_cffi for Cloudflare bypass
         run: pip install cloudscraper requests pycryptodome curl_cffi
         
       - name: Run script
